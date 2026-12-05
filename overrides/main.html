@@ -2,6 +2,8 @@
 
 {% block site_meta %}
   <meta charset="utf-8">
+  {# Conservative CSP (no plugins, no <base> hijack); same as marketing pages. #}
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% if page.meta and page.meta.description %}
     <meta name="description" content="{{ page.meta.description }}">
