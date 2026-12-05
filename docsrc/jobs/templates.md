@@ -49,14 +49,12 @@ Offboard actions you can turn on or off:
 | Mailbox auto-reply | Yes |
 | Convert mailbox to shared | Yes |
 | Grant mailbox Full Access (needs recipient) | Yes |
-| Grant OneDrive edit access (needs recipient) | Yes |
 | Remove group memberships (skip dynamic) | Yes |
 | Remove Entra directory roles | Yes |
 | Reassign direct reports (needs recipient) | Yes |
 | Remove licenses last | Yes |
-| Retire Intune devices (destructive) | No |
 
-Actions marked "needs recipient" only run when the technician picks a handoff recipient on the Offboard page. **Retire Intune devices** also needs admin consent in the tenant. See [Admin permissions](../getting-started/permissions.md).
+Actions marked "needs recipient" only run when the technician picks a mailbox handoff recipient on the Offboard page. OneDrive handoff and Intune device retire are not in the product. See [Admin permissions](../getting-started/permissions.md).
 
 ## Create an onboard template
 
@@ -123,7 +121,7 @@ Publishing copies the template's settings to your YeetnGreet account: the action
 
 | Template | Kind | Settings |
 | --- | --- | --- |
-| Standard leaver | Offboard | Every action except Retire Intune devices. Auto-reply points to the manager. |
+| Standard leaver | Offboard | Typical leaver actions, including mailbox handoff to the manager. Auto-reply points to the manager. |
 | Immediate termination | Offboard | Same actions, but no auto-reply. |
 | New hire — Sales | Onboard | Business Premium, groups "All Staff" and "Sales Team". Job title, department, and manager required. |
 | Move to Sales | Mover | Update the job profile to Account Manager in Sales, and add the Sales Team and CRM Users groups. |

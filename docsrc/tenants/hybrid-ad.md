@@ -1,27 +1,15 @@
 ---
-description: Optional hybrid Active Directory support per tenant alongside Entra ID
-  in YeetnGreet.
+description: Hybrid Active Directory is hidden in v1 and will come back after
+  it is tested.
 ---
 
 # Hybrid AD
 
-Optional **hybrid Active Directory** support can be enabled **per tenant** when an organization needs on-prem identity alongside Entra ID.
+**Hybrid Active Directory is not in v1.** New tenants are Entra (cloud-only). The Hybrid setup UI is hidden until Hybrid AD has been tested and turned back on.
 
-## What it is for
+If a tenant was already configured for hybrid AD, those local settings are kept on the technician PC. They are not uploaded with the company catalog, and v1 does not offer a way to turn hybrid on for a new tenant.
 
-- Tenants still running hybrid join / synced identities
-- Offboard and onboard paths that must respect on-prem + cloud steps your team defines
-
-## How to think about it
-
-| Topic | Guidance |
-| --- | --- |
-| Scope | Optional **per managed tenant** — enable only where needed |
-| Where it runs | Still on the technician PC model; not “upload AD to YeetnGreet cloud” |
-| Availability | Hybrid support is planned; pricing follows the same licensed-user bands on the [pricing page](https://yeetngreet.app/pricing.html) |
-
-!!! note "Cloud-only tenants"
-    If a tenant is cloud-only Entra, you can ignore hybrid settings entirely.
+When hybrid support returns, pricing will follow the same licensed-user bands on the [pricing page](https://yeetngreet.app/pricing.html).
 
 ## Related
 

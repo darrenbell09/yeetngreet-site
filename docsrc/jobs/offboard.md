@@ -11,7 +11,7 @@ Offboard one person or many. Use templates for handoff, checklist, and shared se
 
 - You are signed into the **correct customer tenant**
 - You have the leaver’s identity (UPN / email) or a CSV for batch
-- You know where mail / OneDrive / ownership should **hand off**
+- You know who should get mailbox Full Access, if anyone
 
 ## Steps
 
@@ -25,7 +25,7 @@ Choose a single user, multi-select from a list, or import a **CSV**.
 ### 2. Apply template, handoff, and checklist
 
 - **Templates** capture repeatable offboard settings for a tenant. See [Templates](templates.md)
-- **Handoff** routes mailbox / content ownership as your process requires
+- **Handoff** is the mailbox / shared-mailbox Full Access recipient, if your process uses one. OneDrive handoff is not in the product.
 - **Checklist** items keep the human steps visible next to the automation
 
 ### 3. Preview
