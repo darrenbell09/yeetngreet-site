@@ -65,9 +65,6 @@ Grant these on **your app registration in this tenant** (App registrations → y
 | `RoleManagement.ReadWrite.Directory` | **Optional — leave it out unless you need it.** Remove Entra admin role assignments from leavers. Only needed if you use **Remove Entra directory roles**. Without it, the app greys out that action and the job reports the step as **Skipped**. |
 | `Directory.Read.All` | Read-only: tenant details, verified domains, and group and role memberships. YeetnGreet never writes with this permission. |
 | `MailboxSettings.ReadWrite` | Set the leaver's out-of-office auto-reply. |
-| `Files.ReadWrite.All` | Share the leaver's OneDrive with their manager or the handoff person. |
-| `DeviceManagementManagedDevices.Read.All` | Find the leaver's Intune-managed devices (read only). Only needed if you use **Retire Intune devices**. |
-| `DeviceManagementManagedDevices.PrivilegedOperations.All` | **Optional.** Retire those Intune devices. Requires **admin consent**. Without consent, the app greys out **Retire**. Only needed if you use **Retire Intune devices**. |
 | `Reports.Read.All` | Read Microsoft 365 mail activity for the **Unused licenses** and **License audit** reports. |
 
 YeetnGreet does **not** request application `Mail.Send`. Report email delivery is interactive-only (see below).
@@ -108,13 +105,12 @@ When an admin signs in, YeetnGreet requests these **delegated** Microsoft Graph 
 
 **Required:**
 
-`User.ReadWrite.All`, `User.EnableDisableAccount.All`, `User-PasswordProfile.ReadWrite.All`, `User.Read` (your organization's verified domains), `User.RevokeSessions.All`, `LicenseAssignment.ReadWrite.All`, `UserAuthenticationMethod.ReadWrite.All`, `MailboxSettings.ReadWrite`, `GroupMember.ReadWrite.All`, `Files.ReadWrite.All`, `Reports.Read.All`
+`User.ReadWrite.All`, `User.EnableDisableAccount.All`, `User-PasswordProfile.ReadWrite.All`, `User.Read` (your organization's verified domains), `User.RevokeSessions.All`, `LicenseAssignment.ReadWrite.All`, `UserAuthenticationMethod.ReadWrite.All`, `MailboxSettings.ReadWrite`, `GroupMember.ReadWrite.All`, `Reports.Read.All`
 
 **Optional** (each turns on one feature; without it, sign-in still works and that feature is greyed out):
 
 | Permission | Feature |
 | --- | --- |
-| `DeviceManagementManagedDevices.Read.All` and `DeviceManagementManagedDevices.PrivilegedOperations.All` | **Retire Intune devices** |
 | `Mail.Send` | Report email delivery |
 | `RoleManagement.ReadWrite.Directory` | **Remove Entra directory roles** from leavers |
 
@@ -134,9 +130,9 @@ Consent alone doesn't let an admin run the job. The signed-in account needs an a
 
 ## What YeetnGreet does *not* need
 
-- **Broad directory write or site-wide access:** YeetnGreet doesn't request `Directory.ReadWrite.All`, `Directory.AccessAsUser.All`, `Sites.FullControl.All`, or `DeviceManagementManagedDevices.ReadWrite.All`. Each step uses the narrowest permission Microsoft offers for it.
+- **Broad directory write, files, or device control:** YeetnGreet doesn't request `Directory.ReadWrite.All`, `Directory.AccessAsUser.All`, `Sites.FullControl.All`, `Files.ReadWrite.All`, `DeviceManagementManagedDevices.Read.All`, `DeviceManagementManagedDevices.ReadWrite.All`, or `DeviceManagementManagedDevices.PrivilegedOperations.All`. OneDrive handoff and Intune device retire are not in the product.
 - **Access beyond your work account to use YeetnGreet itself:** signing in to YeetnGreet for team and license features only uses `User.Read` against your own work account. It never grants access to your tenant's data.
-- **On-premises Active Directory:** YeetnGreet works with cloud-only Microsoft 365 (Entra ID). On-premises and hybrid Active Directory aren't supported yet.
+- **On-premises Active Directory:** YeetnGreet v1 is Entra (cloud-only). Hybrid AD setup is hidden until it is tested; existing Hybrid-configured tenants keep their local settings. See [Hybrid AD](../tenants/hybrid-ad.md).
 - **Application `Mail.Send`:** not requested. Email reports are interactive-only (delegated `Mail.Send`).
 
 ## Checklist for each tenant
@@ -144,17 +140,16 @@ Consent alone doesn't let an admin run the job. The signed-in account needs an a
 1. Grant admin consent for every Microsoft Graph and Exchange Online permission above
 2. App-only: create a **single-tenant app registration** in the tenant, give it **User Administrator** and the Exchange role group (or **Exchange Recipient Administrator**), then create its key in YeetnGreet and upload the `.cer`
 3. Interactive: confirm the signed-in admin account has **User Administrator** (or higher) and **Exchange Administrator**
-4. If you use **Retire Intune devices**: confirm admin consent for `DeviceManagementManagedDevices.Read.All` and `DeviceManagementManagedDevices.PrivilegedOperations.All` (otherwise Retire stays greyed out)
-5. If you use **Remove Entra directory roles**: confirm admin consent for `RoleManagement.ReadWrite.Directory` (otherwise that action stays greyed out and is skipped)
-6. Run a **Preview** in [First run](first-run.md) before any Live job
+4. If you use **Remove Entra directory roles**: confirm admin consent for `RoleManagement.ReadWrite.Directory` (otherwise that action stays greyed out and is skipped). An Admin can grant or withdraw this later.
+5. Run a **Preview** in [First run](first-run.md) before any Live job
 
 !!! note "Updating from an earlier version"
-    Grant consent for the new permissions first (`Directory.Read.All` and `DeviceManagementManagedDevices.Read.All` for app-only; `User.Read` and `DeviceManagementManagedDevices.Read.All` for interactive), then remove the old ones. Removing a permission from the app doesn't take back consent your tenant already gave, so remove `Directory.ReadWrite.All`, `Sites.FullControl.All`, `Directory.AccessAsUser.All`, and `DeviceManagementManagedDevices.ReadWrite.All` in Enterprise applications → **Permissions** (on your app-only app registration, and on Microsoft Graph Command Line Tools for interactive) once the new set works. If you set up app-only with an earlier version, move to one single-tenant app per tenant with a key created in YeetnGreet, remove the **Exchange Administrator** role from the app, and delete any old client secrets and certificates from it.
+    Grant consent for the current required permissions first (`Directory.Read.All` for app-only; `User.Read` for interactive), then remove the old ones. Removing a permission from the app doesn't take back consent your tenant already gave, so remove `Directory.ReadWrite.All`, `Sites.FullControl.All`, `Directory.AccessAsUser.All`, `Files.ReadWrite.All`, `DeviceManagementManagedDevices.Read.All`, `DeviceManagementManagedDevices.ReadWrite.All`, and `DeviceManagementManagedDevices.PrivilegedOperations.All` in Enterprise applications → **Permissions** (on your app-only app registration, and on Microsoft Graph Command Line Tools for interactive) once the new set works. If you set up app-only with an earlier version, move to one single-tenant app per tenant with a key created in YeetnGreet, remove the **Exchange Administrator** role from the app, and delete any old client secrets and certificates from it.
 
 ## Related
 
 - [Install](install.md)
 - [First run](first-run.md)
-- [Roles: admin and tech](roles.md)
+- [Roles: Admin and Tech](roles.md)
 - [Multi-tenant](../tenants/multi-tenant.md)
 - [Report delivery](../reports/delivery.md)
