@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261018h" />
+  <link rel="stylesheet" href="styles.css?v=20261225b" />
   <script>
     (function () {
       var t = localStorage.getItem("yeetngreet-site-theme");
@@ -39,7 +39,7 @@
       );
     })();
   </script>
-  <script src="analytics.js?v=20261115c" defer></script>
+  <script src="analytics.js?v=20261225a" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -57,8 +57,6 @@
         <a href="/docs/">Docs</a>
         <a href="pricing.html" aria-current="page">Pricing</a>
         <a href="/docs/support/">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="#founding" class="nav-quiet">Founding beta</a>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Dark</button>
       </nav>
     </header>
@@ -67,15 +65,12 @@
     <section class="hero page-hero">
       <h1>Pricing</h1>
       <p class="lede">Billed by licensed users pooled across every tenant on your account. Pay monthly, or pay a year up front and save about 20%.</p>
-      <div class="cta">
-        <a class="btn primary" href="/go/waitlist/" target="_blank" rel="noopener">Join the waitlist</a>
-        <a class="btn ghost" href="#plans">See plans</a>
-      </div>
     </section>
 
     <section id="plans" class="pricing-section">
       <h2 class="section-label">Plans</h2>
       <p class="section-note">A licensed user is an enabled account with at least one paid Microsoft 365 license. Trial, developer, and free licenses, disabled accounts, and shared mailboxes do not count. Free includes a limited license-report preview, one tenant, and no card required. <a href="/docs/reports/samples/">See sample reports</a>.</p>
+      <p class="section-note">Paid plans unlock beyond Free: 14-day trial, Admin templates, onboarding and offboarding jobs, and multi-tenant support.</p>
       <div class="pricing pricing-bands">
         <article class="plan">
           <h3>Free</h3>
@@ -90,6 +85,7 @@
           <p class="plan-band">26–50 licensed users</p>
         </article>
         <article class="plan featured">
+          <p class="plan-badge">Most popular</p>
           <h3>Growth</h3>
           <p class="price">$49<span>/mo</span></p>
           <p class="price-annual">or $470/yr</p>
@@ -117,19 +113,11 @@
           <h3>Enterprise</h3>
           <p class="price">Quote</p>
           <p class="plan-band">701+ licensed users</p>
-          <p>Custom terms for larger estates. <a href="mailto:support@yeetngreet.app">Contact us</a>.</p>
+          <p>Custom terms for larger estates. <a href="mailto:support@yeetngreet.app"><span class="nowrap">Contact us.</span></a></p>
         </article>
       </div>
       <p class="section-note">Annual prices are about 20% off the monthly rate. Licensed users are pooled across all tenants on the account. YeetnGreet is proprietary software.</p>
       <p class="section-note">When checkout opens, payments are processed by Paddle, our Merchant of Record. 30-day money-back guarantee on your first purchase. See the <a href="/terms.html">Terms</a> and <a href="/refunds.html">Refund Policy</a>.</p>
-    </section>
-
-    <section id="founding" class="pricing-section founding-quiet">
-      <h2 class="section-label">Founding beta</h2>
-      <p class="section-note">Limited early slots for teams that want in before public checkout. Same waitlist form — mention founding when you sign up.</p>
-      <div class="cta">
-        <a class="btn ghost" href="/go/founding/" target="_blank" rel="noopener">Reserve a founding slot</a>
-      </div>
     </section>
     </main>
 
@@ -146,7 +134,7 @@
       <p>yeetngreet.app, <a href="https://darrenbell.net">darrenbell.net</a></p>
     </footer>
   </div>
-  <script src="theme.js?v=20261018h"></script>
+  <script src="theme.js?v=20261225a"></script>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <script src="paddle.js?v=20261030a"></script>
 </body>

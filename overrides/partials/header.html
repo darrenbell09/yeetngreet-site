@@ -18,8 +18,6 @@
     <a href="{{ config.extra.docs_home | d('/docs/') }}"{% if not is_support %} aria-current="page"{% endif %}>Docs</a>
     <a href="{{ config.extra.pricing | d('/pricing.html') }}">Pricing</a>
     <a href="{{ 'support/' | url }}"{% if is_support %} aria-current="page"{% endif %}>Support</a>
-    <a href="{{ config.extra.privacy | d('/privacy.html') }}">Privacy</a>
-    <a href="{{ config.extra.founding | d('/pricing.html#founding') }}" class="nav-quiet">Founding beta</a>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Dark</button>
   </nav>
 

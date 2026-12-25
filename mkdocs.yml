@@ -55,7 +55,6 @@ extra:
   product: https://yeetngreet.app/product.html
   pricing: https://yeetngreet.app/pricing.html
   privacy: https://yeetngreet.app/privacy.html
-  founding: https://yeetngreet.app/pricing.html#founding
 
 plugins:
   - search

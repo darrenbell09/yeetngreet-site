@@ -116,13 +116,18 @@ class MarketingOptInTests(unittest.TestCase):
         self.assertIn("Never log email", WORKER)
         self.assertNotIn("console.log", WORKER)
 
-    def test_pricing_keeps_waitlist_ctas(self) -> None:
-        self.assertIn("Join the waitlist", PRICING)
-        self.assertIn('href="/go/waitlist/"', PRICING)
+    def test_pricing_drops_waitlist_ctas(self) -> None:
+        self.assertNotIn("Join the waitlist", PRICING)
+        self.assertNotIn('href="/go/waitlist/"', PRICING)
+        self.assertNotIn("See plans", PRICING)
+        self.assertNotIn("Founding beta", PRICING)
+        self.assertNotIn('id="founding"', PRICING)
         self.assertNotIn("Buy monthly", PRICING)
         self.assertNotIn("Buy annual", PRICING)
         self.assertNotIn("data-paddle-plan", PRICING)
         self.assertIn("licensed users", PRICING)
+        self.assertTrue((ROOT / "go" / "waitlist" / "index.html").is_file())
+        self.assertTrue((ROOT / "go" / "founding" / "index.html").is_file())
 
     def test_privacy_covers_marketing_and_unsubscribe(self) -> None:
         self.assertIn('id="marketing-emails"', PRIVACY)

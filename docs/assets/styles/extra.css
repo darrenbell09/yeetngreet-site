@@ -162,23 +162,26 @@ body {
   white-space: nowrap;
 }
 
+.yg-docs-topbar .theme-toggle,
+.yg-drawer-site .theme-toggle.md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yg-docs-topbar .theme-toggle svg,
+.yg-drawer-site .theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .yg-docs-topbar .yg-site-nav a:hover,
 .yg-docs-topbar .yg-site-nav a[aria-current="page"],
 .yg-docs-topbar .theme-toggle:hover {
   color: var(--ink);
   background: var(--accent-soft);
   text-decoration: none;
-}
-
-.yg-docs-topbar .yg-site-nav a.nav-quiet {
-  color: var(--ink-tertiary);
-  font-weight: 400;
-  font-size: 13.12px;
-  opacity: 0.85;
-}
-
-.yg-docs-topbar .yg-site-nav a.nav-quiet:hover {
-  opacity: 1;
 }
 
 .yg-docs-drawer {
