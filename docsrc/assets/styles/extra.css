@@ -184,17 +184,6 @@ body {
   text-decoration: none;
 }
 
-.yg-docs-topbar .yg-site-nav a.nav-quiet {
-  color: var(--ink-tertiary);
-  font-weight: 400;
-  font-size: 13.12px;
-  opacity: 0.85;
-}
-
-.yg-docs-topbar .yg-site-nav a.nav-quiet:hover {
-  opacity: 1;
-}
-
 .yg-docs-drawer {
   color: var(--ink-secondary);
   margin: 0;
