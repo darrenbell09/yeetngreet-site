@@ -58,6 +58,12 @@ class PaddlePricingTests(unittest.TestCase):
             "Paid plans unlock beyond Free: 14-day trial, Admin templates, onboarding and offboarding jobs, and multi-tenant support.",
             text,
         )
+        self.assertIn('class="pricing-license-def"', PRICING)
+        self.assertIn("<summary>How licensed users are counted</summary>", PRICING)
+        self.assertIn(
+            "A licensed user is an enabled account with at least one paid Microsoft 365 license.",
+            text,
+        )
         self.assertIn('class="nowrap"', PRICING)
         self.assertIn("Contact us.", PRICING)
         self.assertNotIn("See plans", PRICING)

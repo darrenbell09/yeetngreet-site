@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261225b" />
+  <link rel="stylesheet" href="styles.css?v=20261225c" />
   <script>
     (function () {
       var t = localStorage.getItem("yeetngreet-site-theme");
@@ -69,8 +69,11 @@
 
     <section id="plans" class="pricing-section">
       <h2 class="section-label">Plans</h2>
-      <p class="section-note">A licensed user is an enabled account with at least one paid Microsoft 365 license. Trial, developer, and free licenses, disabled accounts, and shared mailboxes do not count. Free includes a limited license-report preview, one tenant, and no card required. <a href="/docs/reports/samples/">See sample reports</a>.</p>
-      <p class="section-note">Paid plans unlock beyond Free: 14-day trial, Admin templates, onboarding and offboarding jobs, and multi-tenant support.</p>
+      <details class="pricing-license-def">
+        <summary>How licensed users are counted</summary>
+        <p class="section-note">A licensed user is an enabled account with at least one paid Microsoft 365 license. Trial, developer, and free licenses, disabled accounts, and shared mailboxes do not count. Free includes a limited license-report preview, one tenant, and no card required. <a href="/docs/reports/samples/">See sample reports</a>.</p>
+        <p class="section-note">Paid plans unlock beyond Free: 14-day trial, Admin templates, onboarding and offboarding jobs, and multi-tenant support.</p>
+      </details>
       <div class="pricing pricing-bands">
         <article class="plan">
           <h3>Free</h3>
@@ -134,7 +137,7 @@
       <p>yeetngreet.app, <a href="https://darrenbell.net">darrenbell.net</a></p>
     </footer>
   </div>
-  <script src="theme.js?v=20261225a"></script>
+  <script src="theme.js?v=20261225c"></script>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
   <script src="paddle.js?v=20261030a"></script>
 </body>

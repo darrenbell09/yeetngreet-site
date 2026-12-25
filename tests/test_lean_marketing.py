@@ -293,11 +293,42 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn("theme-icon", theme)
         self.assertIn("aria-hidden", theme)
         self.assertIn("theme-toggle-label", theme)
+        self.assertIn("bindShotLightbox", theme)
+        self.assertIn("yg-shot-lightbox", theme)
+        self.assertIn("showModal", theme)
+        self.assertIn("pricing-license-def", theme)
         docs_theme = (ROOT / "docsrc/assets/javascripts/theme-sync.js").read_text(
             encoding="utf-8"
         )
         self.assertIn("theme-icon", docs_theme)
         self.assertIn("theme-toggle-label", docs_theme)
+
+    def test_product_shot_lightbox_styles_exist(self) -> None:
+        self.assertIn(".yg-shot-lightbox", STYLES)
+        self.assertIn(".yg-shot-lightbox::backdrop", STYLES)
+        self.assertIn('class="app-shot-link"', PRODUCT)
+        self.assertGreaterEqual(PRODUCT.count('class="app-shot-link"'), 4)
+
+    def test_home_eyebrow_tightens_on_mobile(self) -> None:
+        self.assertIn(".hero-eyebrow", STYLES)
+        self.assertIn("letter-spacing: 0.06em;", STYLES)
+        mobile = STYLES.split("@media (max-width: 640px)", 1)[1]
+        self.assertIn("letter-spacing: 0.035em;", mobile)
+        self.assertIn("Now in prerelease · 14-day trial on paid plans", INDEX)
+
+    def test_docs_drawer_and_start_here_dividers(self) -> None:
+        header = (ROOT / "overrides/partials/header.html").read_text(encoding="utf-8")
+        self.assertIn('class="yg-docs-drawer', header)
+        self.assertIn('for="__drawer"', header)
+        extra = (ROOT / "docsrc/assets/styles/extra.css").read_text(encoding="utf-8")
+        self.assertIn(".yg-docs-drawer", extra)
+        self.assertIn("display: inline-flex;", extra)
+        self.assertIn(".md-typeset .grid.cards hr", extra)
+        self.assertIn("display: none;", extra.split(".md-typeset .grid.cards hr", 1)[1])
+        index_md = (ROOT / "docsrc/index.md").read_text(encoding="utf-8")
+        start = index_md.split("## Start here", 1)[1].split("## What you can do", 1)[0]
+        self.assertNotIn("\n    ---\n", start)
+        self.assertIn("**Install**", start)
 
     def test_lean_sections_are_visible_without_observer(self) -> None:
         """Below-the-fold copy must not start at opacity 0 waiting on scroll IO."""

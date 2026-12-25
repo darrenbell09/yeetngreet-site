@@ -72,6 +72,25 @@ class ConsentAnalyticsTests(unittest.TestCase):
         self.assertNotIn("left: 0;", banner)
         self.assertIn(".btn.quiet", STYLES)
 
+    def test_consent_banner_mobile_is_compact_px_bar(self) -> None:
+        self.assertIn("@media (max-width: 639px)", STYLES)
+        mobile = STYLES.split("@media (max-width: 639px)", 1)[1]
+        block = mobile.split(".yg-consent-banner {", 1)[1].split("}", 1)[0]
+        self.assertIn("left: 0;", block)
+        self.assertIn("right: 0;", block)
+        self.assertIn("bottom: 0;", block)
+        self.assertIn("width: auto;", block)
+        self.assertIn("border-radius: 0;", block)
+        self.assertIn("border-top:", block)
+        self.assertIn("max-height: 96px;", block)
+        self.assertIn("padding: 10px 12px 12px;", block)
+        self.assertIn("font-size: 14px;", mobile)
+        self.assertIn("font-size: 12px;", mobile)
+        self.assertIn("font-size: 13px;", mobile)
+        self.assertIn("line-height: 16px;", mobile)
+        actions = mobile.split(".yg-consent-actions {", 1)[1].split("}", 1)[0]
+        self.assertIn("flex-wrap: nowrap;", actions)
+
     def test_privacy_policy_documents_optional_analytics(self) -> None:
         self.assertIn('id="optional-analytics"', PRIVACY)
         self.assertIn("opt-in", PRIVACY.lower())

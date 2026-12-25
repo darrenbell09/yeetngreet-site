@@ -185,9 +185,15 @@ body {
 }
 
 .yg-docs-drawer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--ink-secondary);
   margin: 0;
   flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
 }
 
 .yg-docs-tools {
@@ -750,6 +756,11 @@ body {
   }
 }
 
+/* Desktop Start-here cards: keep bordered cards; suppress title/body hairlines. */
+.md-typeset .grid.cards hr {
+  display: none;
+}
+
 /* Mobile docs content: full-bleed article, flatter cards, readable images */
 @media screen and (max-width: 640px) {
   .yg-docs-topbar {
@@ -798,6 +809,17 @@ body {
     background: transparent;
     padding: 0.65rem 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  /* Hairlines between Start-here items, never between a title and its blurb. */
+  .md-typeset .grid.cards hr {
+    display: none;
+  }
+
+  .md-typeset .grid.cards > ol > li:last-child,
+  .md-typeset .grid.cards > ul > li:last-child,
+  .md-typeset .grid.cards .card:last-child {
+    border-bottom: none;
   }
 
   .md-typeset img {
