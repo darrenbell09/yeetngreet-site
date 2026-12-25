@@ -95,10 +95,66 @@
     window.addEventListener("resize", syncTableScrollHints);
   }
 
+  function bindPricingLicenseDef() {
+    var el = document.querySelector("details.pricing-license-def");
+    if (!el) return;
+    function sync() {
+      if (window.matchMedia("(min-width: 640px)").matches) {
+        el.setAttribute("open", "");
+      } else {
+        el.removeAttribute("open");
+      }
+    }
+    sync();
+    window.addEventListener("resize", sync);
+  }
+
+  function bindShotLightbox() {
+    var links = document.querySelectorAll("a.app-shot-link");
+    if (!links.length || document.getElementById("yg-shot-lightbox")) return;
+
+    var dialog = document.createElement("dialog");
+    dialog.id = "yg-shot-lightbox";
+    dialog.className = "yg-shot-lightbox";
+    dialog.setAttribute("aria-label", "Screenshot preview");
+    dialog.innerHTML =
+      '<div class="yg-shot-lightbox-inner">' +
+      '<button type="button" class="yg-shot-lightbox-close" aria-label="Close screenshot">&times;</button>' +
+      '<img class="yg-shot-lightbox-img" alt="" />' +
+      "</div>";
+    document.body.appendChild(dialog);
+
+    var img = dialog.querySelector(".yg-shot-lightbox-img");
+    var closeBtn = dialog.querySelector(".yg-shot-lightbox-close");
+
+    function closeLightbox() {
+      if (dialog.open) dialog.close();
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) closeLightbox();
+    });
+
+    links.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var shot = link.querySelector("img");
+        if (!shot) return;
+        event.preventDefault();
+        img.src = shot.currentSrc || shot.src || link.href;
+        img.alt = shot.alt || "YeetnGreet screenshot";
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else window.open(link.href, "_blank", "noopener,noreferrer");
+      });
+    });
+  }
+
   function bind() {
     bindTheme();
     bindNav();
     bindTableScrollHints();
+    bindPricingLicenseDef();
+    bindShotLightbox();
   }
 
   if (document.readyState === "loading") {

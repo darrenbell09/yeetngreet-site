@@ -809,6 +809,59 @@ a:hover { text-decoration: underline; }
 
 .pricing-section { padding-top: 0.5rem; }
 
+.pricing-license-def {
+  margin: 0 0 1rem;
+}
+
+.pricing-license-def > summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--link);
+  padding: 0.35rem 0;
+}
+
+.pricing-license-def > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pricing-license-def > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  vertical-align: 0.15em;
+}
+
+.pricing-license-def[open] > summary::before {
+  transform: rotate(45deg);
+  vertical-align: 0.05em;
+}
+
+.pricing-license-def .section-note {
+  margin-bottom: 0.75rem;
+}
+
+.pricing-license-def .section-note:last-child {
+  margin-bottom: 1rem;
+}
+
+/* Desktop: show definition inline; summary is mobile-only chrome. */
+@media (min-width: 640px) {
+  .pricing-license-def > summary {
+    display: none;
+  }
+
+  .pricing-license-def {
+    margin-bottom: 0;
+  }
+}
+
 .section-label {
   margin: 0 0 0.4rem;
   font-size: 0.8rem;
@@ -1096,6 +1149,57 @@ footer {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius);
+}
+
+/* Product screenshot lightbox (native <dialog>) */
+.yg-shot-lightbox {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(96vw, 1440px);
+  max-height: 96vh;
+}
+
+.yg-shot-lightbox::backdrop {
+  background: rgba(18, 20, 26, 0.72);
+}
+
+.yg-shot-lightbox-inner {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.yg-shot-lightbox-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.yg-shot-lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.yg-shot-lightbox-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
@@ -1917,6 +2021,22 @@ footer {
   .steps, .proof { padding-top: 2rem; }
   .audience-card { padding: 1.5rem 1.15rem; }
   .pricing-teaser-card .btn { min-height: 44px; }
+  .hero.page-hero {
+    padding: 0.35rem 0 0.65rem;
+    gap: 0.55rem;
+  }
+  .hero.page-hero h1 {
+    margin-bottom: 0.35rem;
+  }
+  .hero.page-hero .lede {
+    margin-bottom: 0;
+  }
+  .pricing-section {
+    padding-top: 0.15rem;
+  }
+  .hero-eyebrow {
+    letter-spacing: 0.035em;
+  }
 }
 
 /* Privacy-first analytics consent toast (injected by analytics.js) */
@@ -1966,6 +2086,62 @@ footer {
 
 .yg-consent-actions .btn {
   min-height: 40px;
+}
+
+/* Mobile: flush bottom bar with explicit px so Docs (125% rem root) matches marketing. */
+@media (max-width: 639px) {
+  .yg-consent-banner {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    /* Below Docs drawer/overlay (z-index 5–6) so the open menu stays on top. */
+    z-index: 4;
+    padding: 10px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+  }
+
+  :root[data-theme="dark"] .yg-consent-banner {
+    box-shadow: none;
+  }
+
+  .yg-consent-inner {
+    gap: 6px;
+  }
+
+  .yg-consent-title {
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .yg-consent-desc {
+    font-size: 12px;
+    line-height: 16px;
+    max-height: 32px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .yg-consent-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .yg-consent-actions .btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
 }
 
 .yg-marketing-optin {

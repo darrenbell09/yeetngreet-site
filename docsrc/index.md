@@ -16,15 +16,11 @@ Microsoft Graph runs on your technicians’ machines. We only use the cloud for 
 
 -   :material-download:{ .lg .middle } **Install**
 
-    ---
-
     Install the Windows app: WebView2 and first launch.
 
     [:octicons-arrow-right-24: Install guide](getting-started/install.md)
 
 -   :material-rocket-launch:{ .lg .middle } **First run**
-
-    ---
 
     Sign in to a tenant and run your first safe preview.
 
@@ -32,15 +28,11 @@ Microsoft Graph runs on your technicians’ machines. We only use the cloud for 
 
 -   :material-account-remove:{ .lg .middle } **Offboard**
 
-    ---
-
     Single or batch offboard with templates, preview, and confirm.
 
     [:octicons-arrow-right-24: Offboard how-to](jobs/offboard.md)
 
 -   :material-account-plus:{ .lg .middle } **Onboard**
-
-    ---
 
     Create or enable users, assign licenses and groups, then `CONFIRM`.
 
