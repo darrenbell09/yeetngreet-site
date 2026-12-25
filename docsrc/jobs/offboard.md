@@ -19,8 +19,8 @@ Offboard one person or many. Use templates for handoff, checklist, and shared se
 
 Choose a single user, multi-select from a list, or import a **CSV**.
 
-![Offboard page with two users in the batch, a handoff recipient, and the user search open](../assets/images/offboard-select-users.png){ width="720" }
-*Search by name or UPN to add people to the batch; the applied template sets the actions.*
+![Offboard page for Contoso with no users selected yet, Actions 8/9 on, and a sticky footer that says create a template first to preview and confirm](../assets/images/offboard-select-users.png){ width="720" }
+*Search by name or UPN to add people to the batch; create or apply a template before you preview and run.*
 
 ### 2. Apply template, handoff, and checklist
 

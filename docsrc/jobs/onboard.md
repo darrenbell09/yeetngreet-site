@@ -19,8 +19,8 @@ Create or enable Microsoft 365 users, optionally assign licenses, groups, and a 
 
 Create a new account or enable an existing one. You can require a **password change** on first sign-in when your process calls for it.
 
-![Onboard page with a new hire's identity, job details, manager, groups, and license filled from a template](../assets/images/onboard-create-user.png){ width="720" }
-*A template fills groups, licenses, and required fields; you add the person's name, UPN, and manager.*
+![Onboard page for Contoso with Alex Rivera's identity filled in, assign licenses and add to groups ticked, and a sticky footer that says create a template first](../assets/images/onboard-create-user.png){ width="720" }
+*Fill the person's identity and actions, then create or apply a template before you run onboarding.*
 
 ### 2. Optional assignments
 

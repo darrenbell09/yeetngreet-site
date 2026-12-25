@@ -24,8 +24,8 @@ In the app this is the **User licensing** card on **Reports** after you run a li
 4. Pair with [What-if](what-if.md) for priced reclaim and scenario planning
 5. Export or [deliver](delivery.md) as needed
 
-![User licensing card for Contoso after a license report, with the summary line of 236 users, 205 licensed and active, 7 licensed but disabled, and 5 with no mail, above a table of named users with their status, mail counts, and licenses](../assets/images/reports-license-audit.png){ width="720" }
-*The User licensing card lists the people who need attention, with their mail activity and licenses.*
+![Reports page showing the User licensing card empty until you sign in to Contoso and run a license report](../assets/images/reports-license-audit.png){ width="720" }
+*After you run a license report, User licensing lists the people who need attention, with their mail activity and licenses.*
 
 To see the exported report, download the [sample license health report](samples.md#license-health-report) (PDF, HTML, and CSV, made with fictional data).
 

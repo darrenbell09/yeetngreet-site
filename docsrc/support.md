@@ -9,6 +9,11 @@ Need help with YeetnGreet? Start with the docs, then email us. This page is for 
 
 ## How to get help
 
+In the Windows app, open **Settings → Support** for the same contact path, a support-bundle export, and a link back to these docs.
+
+![Settings Support page with support@yeetngreet.app, a docs link, Contact support, and Export support bundle](assets/images/settings-support.png){ width="720" }
+*Settings → Support opens a draft email and can export a redacted support bundle.*
+
 Email **[support@yeetngreet.app](mailto:support@yeetngreet.app?subject=YeetnGreet%20support%20request&body=Please%20fill%20in%20the%20details%20below.%0D%0A%0D%0AYeetnGreet%20version%20%28Help%20%3E%20About%29%3A%0D%0AWindows%20version%3A%0D%0APlan%20%28Free%2C%20Starter%2C%20Growth%2C%20Business%2C%20Scale%2C%20Large%2C%20or%20Enterprise%29%3A%0D%0AMicrosoft%20365%20tenant%20domain%3A%0D%0AWorkflow%20%28Onboarding%2C%20Offboarding%2C%20License%20Report%2C%20or%20Activation%29%3A%0D%0A%0D%0AWhat%20I%20did%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AExact%20error%20or%20screenshot%3A%0D%0A%0D%0AOptional%20sanitized%20diagnostic%20log%20from%20Documents%5CYeetnGreet%3A%0D%0ANever%20send%20passwords%2C%20tokens%2C%20client%20secrets%2C%20or%20full%20mailbox%20contents.)**.
 
 That is the public support address. Please do **not** open GitHub Issues for product support — the application repository is private, and Issues are not a customer support channel. YeetnGreet is proprietary software.
