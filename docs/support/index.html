@@ -67,7 +67,7 @@
     
       <link rel="stylesheet" href="../assets/styles/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1328,8 +1328,8 @@
 <h1 id="support">Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h1>
 <p>Need help with YeetnGreet? Start with the docs, then email us. This page is for <strong>IT admins</strong> running the Windows app against Microsoft 365 tenants.</p>
 <h2 id="how-to-get-help">How to get help<a class="headerlink" href="#how-to-get-help" title="Permanent link">&para;</a></h2>
-<p>Email <strong><a href="mailto:support@yeetngreet.app">support@yeetngreet.app</a></strong>.</p>
-<p>That is the public support address. Please do <strong>not</strong> open GitHub Issues for product support — the application repository is private, and Issues are not a customer support channel. YeetnGreet is proprietary software.</p>
+<p>Email <strong><a href="mailto:support@yeetngreet.app?subject=YeetnGreet%20support&amp;body=YeetnGreet%20version%20%28Help%20%3E%20About%29%3A%0D%0A%0D%0AWindows%20version%3A%0D%0A%0D%0APlan%20%28Free%2C%20Starter%2C%20Growth%2C%20Business%2C%20Scale%2C%20Large%2C%20or%20Enterprise%29%3A%0D%0A%0D%0AMicrosoft%20365%20tenant%20domain%3A%0D%0A%0D%0AWorkflow%20%28Onboarding%2C%20Offboarding%2C%20License%20Report%2C%20or%20Activation%29%3A%0D%0A%0D%0AWhat%20I%20did%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AExact%20error%20or%20screenshot%3A%0D%0A%0D%0AOptional%3A%20attach%20a%20sanitized%20diagnostic%20log%20from%20Documents%5CYeetnGreet.%20Never%20send%20passwords%2C%20tokens%2C%20client%20secrets%2C%20or%20full%20mailbox%20contents.%0D%0A">support@yeetngreet.app</a></strong>.</p>
+<p>That is the public support address. The link opens a pre-filled diagnostic template. Please do <strong>not</strong> open GitHub Issues for product support — the application repository is private, and Issues are not a customer support channel. YeetnGreet is proprietary software.</p>
 <h2 id="check-the-docs-first">Check the docs first<a class="headerlink" href="#check-the-docs-first" title="Permanent link">&para;</a></h2>
 <p>Many how-tos are already covered here:</p>
 <table>
@@ -1372,18 +1372,19 @@
 </table>
 <p>If the docs answer it, you save a round-trip — and we can spend support time on the harder cases.</p>
 <h2 id="what-to-include-in-your-email">What to include in your email<a class="headerlink" href="#what-to-include-in-your-email" title="Permanent link">&para;</a></h2>
-<p>The more context you send up front, the faster we can help. Please include:</p>
+<p>The more context you send up front, the faster we can help. The template asks for:</p>
 <ol>
-<li><strong>App version</strong> — Help → About in YeetnGreet (or the version shown on the About screen)</li>
+<li><strong>YeetnGreet version</strong> — Help &gt; About</li>
 <li><strong>Windows version</strong> — for example Windows 11 23H2, or <code>winver</code> output</li>
 <li><strong>Plan</strong> — Free, Starter, Growth, Business, Scale, Large, or Enterprise</li>
-<li><strong>Tenant domain</strong> — the Microsoft 365 domain you were working in (for example <code>contoso.com</code>), not passwords or secrets</li>
-<li><strong>Steps to reproduce</strong> — what you clicked or ran, what you expected, and what happened</li>
-<li><strong>Screenshots</strong> — if the issue is in the UI (redact PII where you can)</li>
+<li><strong>Microsoft 365 tenant domain</strong> — the domain you were working in (for example <code>contoso.com</code>)</li>
+<li><strong>Workflow</strong> — Onboarding, Offboarding, License Report, or Activation</li>
+<li><strong>What you did, what you expected, and the exact error or screenshot</strong></li>
+<li><strong>Optional sanitized diagnostic log</strong> from <code>Documents\YeetnGreet</code></li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Do not send secrets</p>
-<p>Do not include passwords, refresh tokens, client secrets, or full mailbox contents. Tenant domain and a short error message are enough for most Graph failures.</p>
+<p>Never send passwords, tokens, client secrets, or full mailbox contents. Tenant domain and a short error message are enough for most Graph failures.</p>
 </div>
 <h2 id="response-expectations">Response expectations<a class="headerlink" href="#response-expectations" title="Permanent link">&para;</a></h2>
 <p>We monitor <strong>support@yeetngreet.app</strong> and reply on <strong>business days</strong>. Timing varies with volume and how much detail is in the initial email — we do not publish a formal SLA here.</p>
@@ -1454,7 +1455,7 @@
     <a href="/terms.html">Terms</a>
     <a href="/refunds.html">Refunds</a>
     <a href="https://yeetngreet.app/privacy.html">Privacy</a>
-    <a href="mailto:support@yeetngreet.app">support@yeetngreet.app</a>
+    <a href="mailto:support@yeetngreet.app?subject=YeetnGreet%20support&body=YeetnGreet%20version%20%28Help%20%3E%20About%29%3A%0D%0A%0D%0AWindows%20version%3A%0D%0A%0D%0APlan%20%28Free%2C%20Starter%2C%20Growth%2C%20Business%2C%20Scale%2C%20Large%2C%20or%20Enterprise%29%3A%0D%0A%0D%0AMicrosoft%20365%20tenant%20domain%3A%0D%0A%0D%0AWorkflow%20%28Onboarding%2C%20Offboarding%2C%20License%20Report%2C%20or%20Activation%29%3A%0D%0A%0D%0AWhat%20I%20did%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AExact%20error%20or%20screenshot%3A%0D%0A%0D%0AOptional%3A%20attach%20a%20sanitized%20diagnostic%20log%20from%20Documents%5CYeetnGreet.%20Never%20send%20passwords%2C%20tokens%2C%20client%20secrets%2C%20or%20full%20mailbox%20contents.%0D%0A">support@yeetngreet.app</a>
   </nav>
   <p>yeetngreet.app, <a href="https://darrenbell.net">darrenbell.net</a></p>
 </footer>

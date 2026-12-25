@@ -194,7 +194,10 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("terms.html", page.footer_hrefs)
             self.assertIn("refunds.html", page.footer_hrefs)
             self.assertIn("privacy.html", page.footer_hrefs)
-            self.assertIn("mailto:support@yeetngreet.app", page.footer_hrefs)
+            self.assertTrue(
+                any(href.startswith("mailto:support@yeetngreet.app") for href in page.footer_hrefs),
+                name,
+            )
 
     def test_shared_marketing_nav_includes_product(self) -> None:
         for filename in (
