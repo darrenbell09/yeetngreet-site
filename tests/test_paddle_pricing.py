@@ -22,7 +22,7 @@ class PaddlePricingTests(unittest.TestCase):
         self.assertIn("theme.js", PRICING)
         self.assertIn("analytics.js", PRICING)
         self.assertIn("theme-toggle", PRICING)
-        self.assertIn("/go/waitlist/", PRICING)
+        self.assertNotIn("/go/waitlist/", PRICING)
         self.assertIn("payments are processed by Paddle", PRICING)
 
     def test_init_is_sandbox_with_public_client_token(self) -> None:

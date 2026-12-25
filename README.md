@@ -54,4 +54,4 @@ touch docs/.nojekyll
 
 ## Get early access
 
-Public Windows downloads are not linked from this site yet. Join the [waitlist on the pricing page](https://yeetngreet.app/pricing.html). Plans are licensed-user bands from Free (1–25) through Enterprise (701+).
+Public Windows downloads are not linked from this site yet. See [plans on the pricing page](https://yeetngreet.app/pricing.html#plans). Plans are licensed-user bands from Free (1–25) through Enterprise (701+).

@@ -37,8 +37,10 @@ class _Collector(HTMLParser):
         self.has_site_nav = False
         self.text_chunks: list[str] = []
         self.cta_labels: list[str] = []
+        self.cta_hrefs: list[str] = []
         self._in_cta = False
         self._cta_buf: list[str] = []
+        self._cta_href = ""
         self.ids: set[str] = set()
         self.shot_srcs: list[str] = []
 
@@ -62,6 +64,7 @@ class _Collector(HTMLParser):
             if "btn" in data.get("class", ""):
                 self._in_cta = True
                 self._cta_buf = []
+                self._cta_href = href
         if tag == "button" and "nav-toggle" in data.get("class", ""):
             self.has_nav_toggle = True
             self.nav_toggle_attrs = data
@@ -92,8 +95,10 @@ class _Collector(HTMLParser):
             self._in_footer = False
         if tag == "a" and self._in_cta:
             self.cta_labels.append(_norm("".join(self._cta_buf)))
+            self.cta_hrefs.append(self._cta_href)
             self._in_cta = False
             self._cta_buf = []
+            self._cta_href = ""
 
     def handle_data(self, data: str) -> None:
         if self._in_title:
@@ -134,8 +139,19 @@ class LeanMarketingTests(unittest.TestCase):
             "YeetnGreet runs joiners and leavers from Admin templates.",
             text,
         )
-        self.assertIn("Request founding beta", home.cta_labels)
+        self.assertIn("Start 14-day trial", home.cta_labels)
         self.assertIn("See pricing", home.cta_labels)
+        self.assertEqual(
+            dict(zip(home.cta_labels, home.cta_hrefs)).get("Start 14-day trial"),
+            "pricing.html#plans",
+        )
+        self.assertEqual(
+            dict(zip(home.cta_labels, home.cta_hrefs)).get("See pricing"),
+            "pricing.html",
+        )
+        self.assertNotIn("Request founding beta", home.cta_labels)
+        self.assertNotIn("/go/founding/", INDEX)
+        self.assertNotIn("/go/waitlist/", INDEX)
 
     def test_home_has_lean_sections_only(self) -> None:
         home = parse(INDEX)
@@ -159,6 +175,18 @@ class LeanMarketingTests(unittest.TestCase):
     def test_product_page_has_workflow_sections(self) -> None:
         product = parse(PRODUCT)
         self.assertEqual(product.h1s, ["How YeetnGreet runs the job"])
+        self.assertIn("Start 14-day trial", product.cta_labels)
+        self.assertIn("View pricing", product.cta_labels)
+        self.assertEqual(
+            dict(zip(product.cta_labels, product.cta_hrefs)).get("Start 14-day trial"),
+            "pricing.html#plans",
+        )
+        self.assertEqual(
+            dict(zip(product.cta_labels, product.cta_hrefs)).get("View pricing"),
+            "pricing.html",
+        )
+        self.assertNotIn("Request founding beta", product.cta_labels)
+        self.assertNotIn("/go/founding/", PRODUCT)
         self.assertIn("Same onboarding, every time.", product.h2s)
         self.assertIn("Technicians can’t change the steps.", product.h2s)
         self.assertIn("Offboard with a checklist.", product.h2s)
@@ -188,10 +216,11 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("pricing.html", page.nav_hrefs)
             self.assertIn("/docs/support/", page.nav_hrefs)
             self.assertIn("privacy.html", page.nav_hrefs)
-            self.assertTrue(
+            self.assertFalse(
                 any(href.endswith("#founding") for href in page.nav_hrefs),
                 name,
             )
+            self.assertNotIn("Founding beta", html)
             self.assertIn("product.html", page.footer_hrefs)
             self.assertIn("terms.html", page.footer_hrefs)
             self.assertIn("refunds.html", page.footer_hrefs)
@@ -210,6 +239,8 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("product.html", html, filename)
             self.assertIn('class="nav-toggle"', html) if filename != "404.html" else None
             self.assertIn("theme.js", html)
+            self.assertNotIn("Founding beta", html, filename)
+            self.assertNotIn("#founding", html, filename)
 
     def test_copy_rules(self) -> None:
         for name, html in (("index", INDEX), ("product", PRODUCT)):
@@ -278,6 +309,9 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn("product: https://yeetngreet.app/product.html", mkdocs)
         header = (ROOT / "overrides/partials/header.html").read_text(encoding="utf-8")
         self.assertIn("product.html", header)
+        self.assertNotIn("Founding beta", header)
+        nav = (ROOT / "overrides/partials/nav.html").read_text(encoding="utf-8")
+        self.assertNotIn("Founding beta", nav)
         sitemap = (ROOT / "sitemap-pages.xml").read_text(encoding="utf-8")
         self.assertIn("https://yeetngreet.app/product.html", sitemap)
 
