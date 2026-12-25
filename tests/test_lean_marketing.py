@@ -325,6 +325,11 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn("display: inline-flex;", extra)
         self.assertIn(".md-typeset .grid.cards hr", extra)
         self.assertIn("display: none;", extra.split(".md-typeset .grid.cards hr", 1)[1])
+        drawer_logo = extra.split(
+            '.md-nav__title[for="__drawer"] .md-logo {', 1
+        )[1].split("}", 1)[0]
+        self.assertIn("background-color: var(--brand-mark);", drawer_logo)
+        self.assertIn("mask:", drawer_logo)
         index_md = (ROOT / "docsrc/index.md").read_text(encoding="utf-8")
         start = index_md.split("## Start here", 1)[1].split("## What you can do", 1)[0]
         self.assertNotIn("\n    ---\n", start)

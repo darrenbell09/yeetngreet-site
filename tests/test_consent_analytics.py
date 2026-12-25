@@ -82,8 +82,13 @@ class ConsentAnalyticsTests(unittest.TestCase):
         self.assertIn("width: auto;", block)
         self.assertIn("border-radius: 0;", block)
         self.assertIn("border-top:", block)
-        self.assertIn("max-height: 96px;", block)
-        self.assertIn("padding: 10px 12px 12px;", block)
+        self.assertNotIn("max-height:", block)
+        self.assertIn("z-index: 4;", block)
+        self.assertIn("padding: 10px 12px;", block)
+        self.assertIn(
+            "padding-bottom: max(12px, env(safe-area-inset-bottom));",
+            block,
+        )
         self.assertIn("font-size: 14px;", mobile)
         self.assertIn("font-size: 12px;", mobile)
         self.assertIn("font-size: 13px;", mobile)
