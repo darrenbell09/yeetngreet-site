@@ -26,8 +26,8 @@ In the app these appear together on **Reports** after you run a **license report
 4. On the What-if card, type your own unit prices and click **Save costs**
 5. Optionally build a named scenario and export it to this PC, [schedule](../jobs/schedules.md) a recurring report, or send the license report via [Delivery](delivery.md)
 
-![Reports page after a license report, showing the user licensing summary and audit table](../assets/images/reports-license-audit.png){ width="720" }
-*License audit: tenant totals up top, then every licensed user who needs attention — disabled + licensed or no mail in 90 days.*
+![Reports page for Contoso before a license report, with User licensing and What-if savings empty until you sign in and run a report](../assets/images/reports-license-audit.png){ width="720" }
+*Sign in, then run a license report to fill User licensing and What-if savings.*
 
 !!! note "Plans"
     **Free** includes a limited license-report **preview** (bucketed savings, no SKU/$ detail or named users). Full SKU tables, exact savings, named users, scenario export, and deliveries are on paid plans. See [Pricing and licensing](../pricing-and-licensing.md).
