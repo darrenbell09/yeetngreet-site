@@ -18,7 +18,7 @@ Microsoft Graph runs on your technicians’ machines. We only use the cloud for 
 
     ---
 
-    Install guide for when the Windows app ships — WebView2 and first launch.
+    Install the Windows app: WebView2 and first launch.
 
     [:octicons-arrow-right-24: Install guide](getting-started/install.md)
 
@@ -42,7 +42,7 @@ Microsoft Graph runs on your technicians’ machines. We only use the cloud for 
 
     ---
 
-    Create or enable users, assign licenses and groups, then CONFIRM.
+    Create or enable users, assign licenses and groups, then `CONFIRM`.
 
     [:octicons-arrow-right-24: Onboard how-to](jobs/onboard.md)
 
@@ -58,9 +58,9 @@ Microsoft Graph runs on your technicians’ machines. We only use the cloud for 
 | [Tenants](tenants/multi-tenant.md) | Switch tenants; optional [hybrid AD](tenants/hybrid-ad.md) per tenant |
 | [Pricing](pricing-and-licensing.md) | Licensed-user bands from Free through Enterprise |
 
-## Get early access
+## Get started
 
-Public downloads are not available yet. When the Windows app ships, this guide will cover install. Until then, [join the waitlist](https://yeetngreet.app/pricing.html) on the pricing page.
+See [plans on the pricing page](https://yeetngreet.app/pricing.html#plans). When the Windows download is published, follow the [install guide](getting-started/install.md).
 
 !!! tip "Privacy in one line"
     Mail, files, and user content stay between your PC and Microsoft. See [Privacy](privacy.md) and the full [privacy page](https://yeetngreet.app/privacy.html).

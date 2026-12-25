@@ -9,13 +9,13 @@ YeetnGreet is a **Windows** app that uses **Microsoft Edge WebView2** for the UI
 
 ## 1. Get the setup file
 
-Public Windows downloads are **not available yet**. When your access is ready:
+Public Windows downloads are **not linked from this site yet**. See [plans on the pricing page](https://yeetngreet.app/pricing.html#plans). When the setup file is published:
 
-1. [Join the waitlist](https://yeetngreet.app/pricing.html) on the pricing page
-2. Run **`YeetnGreet-Setup.exe`** on each technician PC that will use YeetnGreet
+1. Download **`YeetnGreet-Setup.exe`**
+2. Run it on each technician PC that will use YeetnGreet
 
 !!! note "Coming with the release"
-    The setup file ships with the release for licensed users. Waitlist members get access through the preregister path first. Download links will appear here when the public release ships.
+    The setup file ships with the release for licensed users. Download links will appear here when the public release ships.
 
 ## 2. Install
 

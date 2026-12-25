@@ -5,7 +5,7 @@ description: YeetnGreet pricing by licensed users pooled across tenants. Free fo
 
 # Pricing and licensing
 
-Pricing is based on **licensed users** pooled across every tenant on your YeetnGreet account — not per tenant. Prices are monthly; pay a year up front and save **about 20%**. Activate your plan in the app when checkout is live. Until then, join the [waitlist](https://yeetngreet.app/pricing.html).
+Pricing is based on **licensed users** pooled across every tenant on your YeetnGreet account — not per tenant. Prices are monthly; pay a year up front and save **about 20%**. See [plans on the pricing page](https://yeetngreet.app/pricing.html#plans). Activate a paid plan in the app with the 14-day trial when checkout is live.
 
 ## Plans
 
@@ -52,7 +52,7 @@ A **licensed user** is an **enabled** account that has **at least one paid Micro
 
 The following are **not** required to use YeetnGreet today and should not be assumed from marketing pages:
 
-- Website self-serve checkout (waitlist / preregister until checkout is live)
+- Website self-serve checkout until checkout is live
 - Code-signed binaries as a completed guarantee
 
 ## Related
