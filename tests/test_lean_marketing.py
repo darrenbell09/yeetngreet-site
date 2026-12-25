@@ -7,6 +7,8 @@ import re
 import unittest
 from html.parser import HTMLParser
 
+from tests.support_mailto import SUPPORT_MAILTO_HREF
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PRICING = (ROOT / "pricing.html").read_text(encoding="utf-8")
@@ -194,7 +196,7 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("terms.html", page.footer_hrefs)
             self.assertIn("refunds.html", page.footer_hrefs)
             self.assertIn("privacy.html", page.footer_hrefs)
-            self.assertIn("mailto:support@yeetngreet.app", page.footer_hrefs)
+            self.assertIn(SUPPORT_MAILTO_HREF, page.footer_hrefs)
 
     def test_shared_marketing_nav_includes_product(self) -> None:
         for filename in (
