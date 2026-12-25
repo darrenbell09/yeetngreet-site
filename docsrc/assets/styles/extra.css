@@ -162,6 +162,20 @@ body {
   white-space: nowrap;
 }
 
+.yg-docs-topbar .theme-toggle,
+.yg-drawer-site .theme-toggle.md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yg-docs-topbar .theme-toggle svg,
+.yg-drawer-site .theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .yg-docs-topbar .yg-site-nav a:hover,
 .yg-docs-topbar .yg-site-nav a[aria-current="page"],
 .yg-docs-topbar .theme-toggle:hover {

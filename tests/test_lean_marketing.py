@@ -215,7 +215,7 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("/docs/", page.nav_hrefs)
             self.assertIn("pricing.html", page.nav_hrefs)
             self.assertIn("/docs/support/", page.nav_hrefs)
-            self.assertIn("privacy.html", page.nav_hrefs)
+            self.assertNotIn("privacy.html", page.nav_hrefs)
             self.assertFalse(
                 any(href.endswith("#founding") for href in page.nav_hrefs),
                 name,
@@ -225,6 +225,8 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("terms.html", page.footer_hrefs)
             self.assertIn("refunds.html", page.footer_hrefs)
             self.assertIn("privacy.html", page.footer_hrefs)
+            header = html.split("<header", 1)[1].split("</header>", 1)[0]
+            self.assertNotIn("privacy.html", header, name)
             self.assertIn(SUPPORT_MAILTO_HREF, page.footer_hrefs)
 
     def test_shared_marketing_nav_includes_product(self) -> None:
@@ -241,6 +243,9 @@ class LeanMarketingTests(unittest.TestCase):
             self.assertIn("theme.js", html)
             self.assertNotIn("Founding beta", html, filename)
             self.assertNotIn("#founding", html, filename)
+            header = html.split("<header", 1)[1].split("</header>", 1)[0]
+            self.assertNotIn("privacy.html", header, filename)
+            self.assertIn("privacy.html", html.split("<footer", 1)[1], filename)
 
     def test_copy_rules(self) -> None:
         for name, html in (("index", INDEX), ("product", PRODUCT)):
@@ -284,6 +289,14 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn('aria-expanded', theme)
         self.assertIn("Escape", theme)
         self.assertIn("yeetngreet-site-theme", theme)
+        self.assertIn("theme-icon", theme)
+        self.assertIn("aria-hidden", theme)
+        self.assertIn("theme-toggle-label", theme)
+        docs_theme = (ROOT / "docsrc/assets/javascripts/theme-sync.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("theme-icon", docs_theme)
+        self.assertIn("theme-toggle-label", docs_theme)
 
     def test_lean_sections_are_visible_without_observer(self) -> None:
         """Below-the-fold copy must not start at opacity 0 waiting on scroll IO."""
@@ -310,8 +323,12 @@ class LeanMarketingTests(unittest.TestCase):
         header = (ROOT / "overrides/partials/header.html").read_text(encoding="utf-8")
         self.assertIn("product.html", header)
         self.assertNotIn("Founding beta", header)
+        self.assertNotIn("privacy.html", header)
         nav = (ROOT / "overrides/partials/nav.html").read_text(encoding="utf-8")
         self.assertNotIn("Founding beta", nav)
+        self.assertNotIn("privacy.html", nav)
+        footer = (ROOT / "overrides/partials/footer.html").read_text(encoding="utf-8")
+        self.assertIn("privacy.html", footer)
         sitemap = (ROOT / "sitemap-pages.xml").read_text(encoding="utf-8")
         self.assertIn("https://yeetngreet.app/product.html", sitemap)
 

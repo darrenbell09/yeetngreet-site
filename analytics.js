@@ -633,8 +633,8 @@ var YG_PLAN_CATALOG = {
       '<a href="/privacy.html#optional-analytics">Privacy policy</a>.' +
       "</p>" +
       '<div class="yg-consent-actions">' +
-      '<button type="button" class="btn ghost" data-yg-consent="denied">Decline</button>' +
-      '<button type="button" class="btn primary" data-yg-consent="granted">Accept analytics</button>' +
+      '<button type="button" class="btn quiet" data-yg-consent="denied">Decline</button>' +
+      '<button type="button" class="btn ghost" data-yg-consent="granted">Accept analytics</button>' +
       "</div>" +
       "</div>";
     document.body.appendChild(banner);

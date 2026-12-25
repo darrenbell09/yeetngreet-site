@@ -59,10 +59,18 @@ class ConsentAnalyticsTests(unittest.TestCase):
         self.assertIn("yg-consent-banner", ANALYTICS)
         self.assertIn("Accept analytics", ANALYTICS)
         self.assertIn("Decline", ANALYTICS)
+        self.assertIn('class="btn ghost" data-yg-consent="granted"', ANALYTICS)
+        self.assertNotIn('class="btn primary" data-yg-consent="granted"', ANALYTICS)
+        self.assertIn('class="btn quiet" data-yg-consent="denied"', ANALYTICS)
 
     def test_consent_banner_styles_exist(self) -> None:
         self.assertIn(".yg-consent-banner", STYLES)
         self.assertIn(".yg-consent-actions", STYLES)
+        banner = STYLES.split(".yg-consent-banner {", 1)[1].split("}", 1)[0]
+        self.assertIn("right: 1rem;", banner)
+        self.assertIn("bottom: 1rem;", banner)
+        self.assertNotIn("left: 0;", banner)
+        self.assertIn(".btn.quiet", STYLES)
 
     def test_privacy_policy_documents_optional_analytics(self) -> None:
         self.assertIn('id="optional-analytics"', PRIVACY)
