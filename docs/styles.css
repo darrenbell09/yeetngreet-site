@@ -869,6 +869,23 @@ a:hover { text-decoration: underline; }
   border-color: var(--accent);
 }
 
+.plan-badge {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--link);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 .plan h3 {
   margin: 0;
   font-size: 0.95rem;
@@ -1531,7 +1548,7 @@ footer {
   font-family: var(--display);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--danger);
+  color: var(--link);
 }
 
 .pain h3,
@@ -1593,10 +1610,11 @@ footer {
   min-width: 0;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid var(--line);
+  padding: 0.5rem;
+  border: 1px solid rgba(71, 85, 105, 0.42);
   border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: 0 18px 48px -24px var(--report-glow), 0 2px 6px rgba(18, 20, 26, 0.06);
+  background: #d5dbe6;
+  box-shadow: 0 16px 40px -18px rgba(15, 23, 42, 0.28), 0 1px 3px rgba(15, 23, 42, 0.14);
 }
 
 .shot-frame .app-shot-link {
@@ -1614,7 +1632,9 @@ footer {
 }
 
 :root[data-theme="dark"] .shot-frame {
+  padding: 0;
   border-color: rgba(154, 163, 192, 0.22);
+  background: var(--panel);
   box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.6);
 }
 
@@ -1622,6 +1642,7 @@ footer {
 .shot-frame.report-stage {
   max-height: none;
   perspective: none;
+  padding: 0;
 }
 
 .shot-frame-report .report-panel {
@@ -1758,7 +1779,7 @@ footer {
 
 .hero.hero-lean {
   display: block;
-  padding: 2.25rem 0 3rem;
+  padding: 1rem 0 1.5rem;
 }
 
 .hero-lean .hero-copy {
@@ -1777,7 +1798,7 @@ footer {
 @media (min-width: 800px) {
   .hero-lean {
     text-align: center;
-    padding: 3.25rem 0 3.75rem;
+    padding: 0.75rem 0 1.25rem;
   }
 
   .hero-lean .hero-copy {
@@ -1910,7 +1931,7 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .hero.hero-lean { padding: 1.15rem 0 2rem; }
+  .hero.hero-lean { padding: 0.75rem 0 1.25rem; }
   .steps, .proof { padding-top: 2rem; }
   .audience-card { padding: 1.5rem 1.15rem; }
   .pricing-teaser-card .btn { min-height: 44px; }

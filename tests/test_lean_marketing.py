@@ -275,6 +275,7 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn("--cta: #1a1d27;", STYLES)
         self.assertIn("--link: #2b57c9;", STYLES)
         self.assertIn("--danger: #c2410c;", STYLES)
+        self.assertIn(".pain-num {\n  margin: 0 0 0.5rem;\n  font-family: var(--display);\n  font-size: 0.85rem;\n  font-weight: 700;\n  color: var(--link);\n}", STYLES)
         dark = STYLES.split(':root[data-theme="dark"]', 1)[1]
         self.assertIn("--bg: #12141a;", dark)
         self.assertIn("--cta: #7aa2f7;", dark)
@@ -313,6 +314,8 @@ class LeanMarketingTests(unittest.TestCase):
         self.assertIn(".reveal,\n.reveal.is-visible {\n  opacity: 1;\n}", STYLES)
         self.assertIn("theme.js", INDEX)
         self.assertIn("theme.js", PRODUCT)
+        self.assertIn("background: #d5dbe6;", STYLES)
+        self.assertIn("padding: 0.75rem 0 1.25rem;", STYLES)
         self.assertIn('class="nav-toggle"', INDEX)
         self.assertIn('class="nav-toggle"', PRODUCT)
 

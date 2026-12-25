@@ -52,6 +52,15 @@ class PaddlePricingTests(unittest.TestCase):
             "Billed by licensed users pooled across every tenant on your account.",
             text,
         )
+        self.assertIn("Most popular", PRICING)
+        self.assertIn('class="plan featured"', PRICING)
+        self.assertIn(
+            "Paid plans unlock beyond Free: 14-day trial, Admin templates, onboarding and offboarding jobs, and multi-tenant support.",
+            text,
+        )
+        self.assertIn('class="nowrap"', PRICING)
+        self.assertIn("Contact us.", PRICING)
+        self.assertNotIn("See plans", PRICING)
 
 
 if __name__ == "__main__":
